@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Market Volatility Analysis</title>
+    <meta name="description" content="Dashboard analyzing financial market volatility, price trends, and stability insights.">
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo"></div>
+                <h1>Volati<span class="highlight">Sync</span></h1>
+            </div>
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-target="dashboard-view">Dashboard</a>
+                <a href="#market-trends" class="nav-item" data-target="market-trends-view">Market Trends</a>
+                <a href="#risk-analysis" class="nav-item" data-target="risk-analysis-view">Risk Analysis</a>
+                <a href="#settings" class="nav-item" data-target="settings-view">Settings</a>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <p class="name">User</p>
+                    <p class="role">Pro Analyst</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard-view" class="view-section active">
+                <header>
+                <div class="header-left">
+                    <h2>Market Volatility Overview</h2>
+                    <p class="subtitle">Insights into asset stability and historical trendlines</p>
+                </div>
+                <div class="header-controls">
+                    <button id="regenerateData" class="btn primary-btn">Simulate New Data</button>
+                </div>
+            </header>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card glassmorphism">
+                    <div class="kpi-icon positive">↑</div>
+                    <div class="kpi-content">
+                        <h3>Predicted May Price (10g)</h3>
+                        <p class="kpi-value" id="currentPrice">--</p>
+                        <p class="kpi-change" id="priceChange">--</p>
+                    </div>
+                </div>
+                <div class="kpi-card glassmorphism">
+                    <div class="kpi-icon warning">~</div>
+                    <div class="kpi-content">
+                        <h3>Predicted Volatility (May)</h3>
+                        <p class="kpi-value" id="currentVolatility">--</p>
+                        <p class="kpi-desc">Annualized Factor</p>
+                    </div>
+                </div>
+                <div class="kpi-card glassmorphism">
+                    <div class="kpi-icon negative">!</div>
+                    <div class="kpi-content">
+                        <h3>May Outlook</h3>
+                        <p class="kpi-value status-text" id="marketStatus">--</p>
+                        <p class="kpi-desc">Based on Volatility</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Charts -->
+            <section class="charts-grid">
+                <!-- Price Chart -->
+                <div class="chart-container glassmorphism span-two">
+                    <div class="chart-header">
+                        <h3>Gold Price Trend & Forecast (INR per 10g)</h3>
+                        <span class="badge">Jan-Apr (Actual) / May (Predicted)</span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Volatility Chart -->
+                <div class="chart-container glassmorphism span-two">
+                    <div class="chart-header">
+                        <h3>Predicted Volatility (May)</h3>
+                        <span class="badge warning-badge">Risk Metric</span>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="volatilityChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Analyst Advice Box -->
+                <div class="summary-container glassmorphism span-two">
+                    <div class="summary-header">
+                        <div class="summary-icon">💡</div>
+                        <h3>Analyst Recommendation</h3>
+                    </div>
+                    <div class="summary-content">
+                        <h4 id="adviceTitle">Analyzing Market...</h4>
+                        <p id="adviceText">Please wait for data simulation to conclude before making an affordability decision.</p>
+                    </div>
+                </div>
+            </section>
+            </div> <!-- End Dashboard View -->
+
+            <!-- Market Trends View -->
+            <div id="market-trends-view" class="view-section" style="display: none;">
+                <header>
+                    <div class="header-left">
+                        <h2>Market Trends</h2>
+                        <p class="subtitle">Up-to-date market values and movement</p>
+                    </div>
+                </header>
+                <section class="charts-grid">
+                    <div class="chart-container glassmorphism span-two">
+                        <div class="chart-header">
+                            <h3>Market Values (Recent History)</h3>
+                            <span class="badge">Increase / Decrease</span>
+                        </div>
+                        <div class="canvas-wrapper">
+                            <canvas id="marketTrendChart"></canvas>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Risk Analysis View -->
+            <div id="risk-analysis-view" class="view-section" style="display: none;">
+                <header>
+                    <div class="header-left">
+                        <h2>Risk Analysis</h2>
+                        <p class="subtitle">Investment risk versus possibility assessment</p>
+                    </div>
+                </header>
+                <section class="charts-grid">
+                    <div class="chart-container glassmorphism" style="grid-column: span 1;">
+                        <div class="chart-header">
+                            <h3>Risk vs Possibility (Gold)</h3>
+                            <span class="badge warning-badge">Current Assessment</span>
+                        </div>
+                        <div class="canvas-wrapper" style="display: flex; justify-content: center; align-items: center; height: 100%;">
+                            <canvas id="riskPieChart" style="max-height: 250px; max-width: 250px;"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-container glassmorphism">
+                        <div class="summary-header">
+                            <div class="summary-icon">⚖️</div>
+                            <h3>Risk Profile</h3>
+                        </div>
+                        <div class="summary-content">
+                            <h4>Analysis Based on Volatility</h4>
+                            <p>The pie chart illustrates the current ratio between the calculated market risk and the possibility/safety of investing in gold at this exact time. High volatility increases the risk wedge, while stability favors the possibility wedge.</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Settings View -->
+            <div id="settings-view" class="view-section" style="display: none;">
+                <header>
+                    <div class="header-left">
+                        <h2>Settings</h2>
+                        <p class="subtitle">Customer profile and preferences</p>
+                    </div>
+                </header>
+                <section class="profile-settings-section">
+                    <div class="profile-card glassmorphism">
+                        <div class="profile-header">
+                            <div class="avatar large-avatar">S</div>
+                            <div class="profile-title">
+                                <h3>Siddartha Mariappan</h3>
+                                <p>Pro Analyst</p>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="detail-group">
+                                <label>Full Name</label>
+                                <p>Siddartha Mariappan</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Email Address</label>
+                                <p>siddartha.mariappan@gmail.com</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Account Status</label>
+                                <p class="status-active" style="color: var(--accent-green); font-weight: 600;">Active</p>
+                            </div>
+                            <div class="detail-group">
+                                <label>Investment Strategy</label>
+                                <p>Balanced Growth</p>
+                            </div>
+                        </div>
+                        <button class="btn primary-btn" style="margin-top: 24px;">Edit Profile</button>
+                    </div>
+                </section>
+            </div>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
